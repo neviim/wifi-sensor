@@ -138,6 +138,7 @@ public class MainActivity extends Activity implements SensorEngine.Listener {
         mqtt.start();
         // automação: am start ... --ez pinShortcut true pede o atalho na tela inicial
         if (getIntent().getBooleanExtra("pinShortcut", false)) pinShortcut();
+        applyRenameExtra(getIntent());
     }
 
     @Override
@@ -759,6 +760,9 @@ public class MainActivity extends Activity implements SensorEngine.Listener {
             TextView rec = quietButton("Recalibrar", Ui.ACCENT);
             rec.setOnClickListener(v -> askCalibration(r.name));
             acts.addView(rec);
+            TextView ren = quietButton("Renomear", Ui.TEXT2);
+            ren.setOnClickListener(v -> askRename(r.name));
+            acts.addView(ren, Ui.lpm(WRAP, WRAP, 8, 0, 0, 0));
             TextView del = quietButton("Excluir", Ui.ALERT);
             del.setOnClickListener(v -> new AlertDialog.Builder(this)
                     .setTitle("Excluir " + r.name + "?")
@@ -823,6 +827,29 @@ public class MainActivity extends Activity implements SensorEngine.Listener {
                 })
                 .setNegativeButton("Cancelar", null)
                 .show();
+    }
+
+    private void askRename(String name) {
+        EditText et = new EditText(this);
+        et.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS);
+        et.setSingleLine(true);
+        et.setText(name);
+        et.setSelection(name.length());
+        FrameLayout box = new FrameLayout(this);
+        box.setPadding(Ui.dp(22), Ui.dp(8), Ui.dp(22), 0);
+        box.addView(et);
+        new AlertDialog.Builder(this)
+                .setTitle("Renomear cômodo")
+                .setMessage("A calibração, a base e os eventos deste cômodo são mantidos.")
+                .setView(box)
+                .setPositiveButton("Salvar", (d, w) -> renameRoom(name, et.getText().toString()))
+                .setNegativeButton("Cancelar", null)
+                .show();
+    }
+
+    private void renameRoom(String from, String to) {
+        if (!eng.renameRoom(from, to))
+            Toast.makeText(this, "Nome vazio, igual ou já usado por outro cômodo.", Toast.LENGTH_SHORT).show();
     }
 
     // =================================================================== GRÁFICOS
@@ -1121,10 +1148,17 @@ public class MainActivity extends Activity implements SensorEngine.Listener {
         for (String[] m : mq) if (it.hasExtra(m[0])) mqtt.set(m[1], it.getStringExtra(m[0]));
     }
 
+    /** am start ... --es renameRoom "Antigo" --es renameTo "Novo" (depois da interface montada). */
+    private void applyRenameExtra(android.content.Intent it) {
+        if (it != null && it.hasExtra("renameRoom") && it.hasExtra("renameTo"))
+            renameRoom(it.getStringExtra("renameRoom"), it.getStringExtra("renameTo"));
+    }
+
     @Override
     protected void onNewIntent(android.content.Intent it) {
         super.onNewIntent(it);
         applyHaExtras(it);
+        applyRenameExtra(it);
         refreshHaRows();
     }
 

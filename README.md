@@ -1,6 +1,6 @@
 # Sensor Wi-Fi
 
-![Sensor Wi-Fi no modo paisagem detectando movimento no escritório](docs/tela-paisagem.jpg)
+![Sensor Wi-Fi no modo paisagem monitorando o Escritório](docs/tela-paisagem.jpg)
 
 O **Sensor Wi-Fi** é um app Android que transforma o celular num detector de movimento usando só a intensidade do sinal (RSSI) entre ele e o roteador.
 Cada cômodo é calibrado com ele vazio, e o app guarda a assinatura de sinal desse ambiente.
@@ -23,7 +23,7 @@ Para dar volume, o orbe é desenhado em camadas: halo bicolor, espículas com gr
 | Aba | Conteúdo |
 |---|---|
 | **Monitor** | Orbe animado: o anel de espículas é o histórico real dos desvios de RSSI, cada mudança de sinal emite um pulso, e a cor e a amplitude seguem o índice de perturbação. Abaixo, o mostrador de desvio (% do limiar), o cômodo identificado com a compatibilidade, o gráfico de pontos dos últimos 60 s, a lista de cômodos e o último evento. |
-| **Cômodos** | Cartões com a assinatura de cada cômodo (base, ruído, σ, data, aviso de calibração contaminada). Tocar num cartão define o cômodo monitorado (ou o modo automático). Tem recalibrar, excluir, calibrar novo e o progresso da calibração em andamento. |
+| **Cômodos** | Cartões com a assinatura de cada cômodo (base, ruído, σ, data, aviso de calibração contaminada). Tocar num cartão define o cômodo monitorado (ou o modo automático). Tem recalibrar, renomear, excluir, calibrar novo e o progresso da calibração em andamento. |
 | **Gráficos** | RSSI com a faixa de tolerância e o índice de perturbação com o limiar e os trechos de movimento. Janela de 1, 2 ou 5 min. |
 | **Histórico** | Resumo do dia (eventos, último, duração total), lista de eventos com hora, duração e pico, exportação do CSV para Downloads e limpeza do histórico. |
 | **Ajustes** | Sensibilidade; tempo de preparo (5/10/20 s) e duração (30/60/120 s) da calibração; vibração, tráfego auxiliar e tela ligada; aparência (textura de fundo Rocha, Malha ou Liso, com intensidade Sutil, Média ou Forte); botão para adicionar o atalho à tela inicial; diagnóstico da conexão. |
@@ -146,6 +146,14 @@ adb shell am start -n br.lab.wifisensor/.MainActivity --ez pinShortcut true
 ```
 
 Se o app já estiver aberto, feche-o antes (`adb shell am force-stop br.lab.wifisensor`): o parâmetro só é lido quando o app inicia.
+
+### Renomear um cômodo
+
+O botão **Renomear** no cartão do cômodo troca o nome sem recalibrar: a assinatura, a base salva, a seleção e o histórico de eventos passam para o novo nome. Pelo computador (funciona com o app aberto ou fechado):
+
+```bash
+adb shell "am start -n br.lab.wifisensor/.MainActivity --es renameRoom 'Nome antigo' --es renameTo 'Nome novo'"
+```
 
 ## Limitações
 

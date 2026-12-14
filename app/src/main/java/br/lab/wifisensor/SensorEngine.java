@@ -377,6 +377,25 @@ public class SensorEngine {
         logCsv(now, ref == null ? "" : ref.name);
     }
 
+    /** Renomeia o cômodo levando junto a base salva, a seleção e o histórico de eventos. */
+    public boolean renameRoom(String from, String to) {
+        to = to == null ? "" : to.trim();
+        if (to.isEmpty() || to.equals(from) || !store.rename(from, to)) return false;
+        SharedPreferences.Editor ed = prefs.edit();
+        if (prefs.contains("base:" + from)) ed.putFloat("base:" + to, prefs.getFloat("base:" + from, 0)).remove("base:" + from);
+        if (prefs.contains("baseAt:" + from)) ed.putLong("baseAt:" + to, prefs.getLong("baseAt:" + from, 0)).remove("baseAt:" + from);
+        if (from.equals(selectedRoom())) ed.putString("room", to);
+        ed.apply();
+        if (from.equals(baseRoom)) baseRoom = to;
+        if (from.equals(evRoom)) evRoom = to;
+        if (ref != null && from.equals(ref.name)) ref.name = to;
+        if (guess != null && from.equals(guess.name)) guess.name = to;
+        for (Event e : events) if (from.equals(e.room)) e.room = to;
+        saveEvents();
+        if (listener != null) listener.onRoomsChanged();
+        return true;
+    }
+
     private void endMotion(long now, boolean record) {
         if (!motion) { aboveCount = 0; return; }
         motion = false;

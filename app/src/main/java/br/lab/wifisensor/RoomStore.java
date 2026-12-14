@@ -76,6 +76,20 @@ public class RoomStore {
         write(list);
     }
 
+    /** Troca o nome mantendo a assinatura; falso se o novo nome já existir ou o antigo não. */
+    public boolean rename(String from, String to) {
+        List<Room> list = all();
+        Room found = null;
+        for (Room r : list) {
+            if (r.name.equals(to)) return false;
+            if (r.name.equals(from)) found = r;
+        }
+        if (found == null) return false;
+        found.name = to;
+        write(list);
+        return true;
+    }
+
     public void delete(String name) {
         List<Room> list = all();
         list.removeIf(r -> r.name.equals(name));
