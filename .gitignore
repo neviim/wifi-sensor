@@ -1,0 +1,56 @@
+# ---- Build e cache do Gradle / Android
+build/
+app/build/
+.gradle/
+.externalNativeBuild/
+.cxx/
+captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+output-metadata.json
+
+# ---- Configuração local da máquina (caminho do SDK, pasta pessoal)
+local.properties
+
+# ---- Segredos e credenciais (nunca versionar)
+.env
+.env.*
+*.env
+!.env.example
+*.pass
+*.token
+*.secret
+secrets.*
+credentials*
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+*.crt
+keystore.properties
+signing.properties
+google-services.json
+
+# ---- Dados coletados pelo app (podem revelar rotina e presença na casa)
+*.csv
+wifi_*.csv
+*.log
+logcat*.txt
+
+# ---- IDEs e sistema
+.idea/
+*.iml
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# ---- Ferramentas locais
+graphify-out/
+.claude/
