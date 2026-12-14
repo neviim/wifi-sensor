@@ -1,5 +1,7 @@
 # Sensor Wi-Fi
 
+![Sensor Wi-Fi no modo paisagem detectando movimento no escritório](docs/tela-paisagem.jpg)
+
 O **Sensor Wi-Fi** é um app Android que transforma o celular num detector de movimento usando só a intensidade do sinal (RSSI) entre ele e o roteador.
 Cada cômodo é calibrado com ele vazio, e o app guarda a assinatura de sinal desse ambiente.
 Quando alguém se move ali, o sinal oscila e sai do padrão: os gráficos de pontos mostram isso em tempo real e o app registra o evento, identificando o cômodo calibrado mais compatível.
