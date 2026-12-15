@@ -101,7 +101,9 @@ public class MainActivity extends Activity implements SensorEngine.Listener {
         eng = new SensorEngine(this);
         eng.setListener(this);
         ha = new HaClient(this);
-        mqtt = new MqttPublisher(this, "1.0");
+        String ver = "?";
+        try { ver = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception ignored) { }
+        mqtt = new MqttPublisher(this, ver);
         applyHaExtras(getIntent());
         applyKeepScreen();
 
